@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitație de Nuntă — Regal Black & Gold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-card: #0e0d12;
+      --gold-light: #fff1b8;
+      --gold-main: #d4af37;
+      --gold-deep: #8c6619;
+      --text-main: #f6f1e4;
+      --text-muted: #b8ad92;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+        radial-gradient(circle at 15% 45%, rgba(212, 175, 55, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.07), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Particule fine aurii pe fundal */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 241, 184, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 80% 20%, rgba(212, 175, 55, 0.4), transparent),
+        radial-gradient(1px 1px at 65% 70%, rgba(255, 241, 184, 0.35), transparent),
+        radial-gradient(1.5px 1.5px at 30% 80%, rgba(212, 175, 55, 0.35), transparent);
+      z-index: 0;
+    }
+
+    /* Ecranul regal de deschidere */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.16), rgba(5, 5, 7, 0.98) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-curtain.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+    }
+
+    .curtain-box {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: 46px 32px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      outline: 6px solid rgba(212, 175, 55, 0.08);
+      background: linear-gradient(165deg, rgba(20, 18, 25, 0.95), rgba(8, 8, 11, 0.98));
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(212, 175, 55, 0.08);
+      position: relative;
+    }
+
+    .curtain-box::before,
+    .curtain-box::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold-main);
+      font-size: 18px;
+      opacity: 0.8;
+    }
+    .curtain-box::before { top: 14px; left: 16px; }
+    .curtain-box::after { bottom: 14px; right: 16px; }
+
+    .curtain-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 18px;
+    }
+
+    .royal-seal {
+      width: 112px;
+      height: 112px;
+      margin: 10px auto 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold-main) 55%, var(--gold-deep));
+      color: #09080b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 26px;
+      font-weight: 900;
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.5);
+      border: 2px solid rgba(255, 241, 184, 0.7);
+      animation: pulseGold 2.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 28px rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 48px rgba(255, 224, 102, 0.65); }
+    }
+
+    .curtain-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.3;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main), #b58922);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .curtain-sub {
+      font-size: 19px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d46b, var(--gold-main) 50%, #9b7118);
+      color: #09080b;
+      border: none;
+      padding: 15px 34px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Containerul principal al invitației */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 18px 80px;
+    }
+
+    .card-royal {
+      background: linear-gradient(180deg, rgba(16, 15, 21, 0.96), rgba(9, 9, 12, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: clamp(28px, 6vw, 64px);
+      position: relative;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Ramă interioară dublă aurie */
+    .card-royal::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      pointer-events: none;
+    }
+
+    .header-block {
+      text-align: center;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .ornament {
+      color: var(--gold-main);
+      font-size: 22px;
+      letter-spacing: 10px;
+      margin-bottom: 14px;
+    }
+
+    .blessing {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .parents {
+      font-size: 20px;
+      color: var(--text-main);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .couple-names {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(32px, 7vw, 54px);
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff6cf 0%, #e5be49 45%, #b58720 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 12px 0;
+    }
+
+    .ampersand {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 36px;
+      color: var(--gold-main);
+      -webkit-text-fill-color: var(--gold-main);
+      margin: 4px 0;
+    }
+
+    .invite-text {
+      max-width: 540px;
+      margin: 22px auto 0;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.6;
+      color: #e7dec8;
+    }
+
+    /* Numărătoare inversă */
+    .countdown-section {
+      padding: 36px 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 22px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: rgba(212, 175, 55, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 16px 8px;
+    }
+
+    .time-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(24px, 5vw, 34px);
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .time-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Detalii eveniment: Cununie / Biserică / Petrecere */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      padding: 38px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .event-box {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .event-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 18px;
+      color: var(--gold-main);
+      margin-bottom: 10px;
+    }
+
+    .event-time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .event-place {
+      font-size: 19px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .event-city {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-main);
+      color: #09080b;
+    }
+
+    /* Dress code & Nași */
+    .extra-info {
+      padding: 34px 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .extra-info p {
+      font-size: 20px;
+      line-height: 1.65;
+      color: #e6ddc6;
+      margin-bottom: 12px;
+    }
+
+    .gold-accent {
+      color: var(--gold-main);
+      font-weight: 600;
+    }
+
+    /* Formular RSVP */
+    .rsvp-section {
+      padding-top: 38px;
+    }
+
+    .rsvp-form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .rsvp-form select option {
+      background: #111016;
+      color: var(--text-main);
+    }
+
+    .rsvp-form input:focus,
+    .rsvp-form select:focus,
+    .rsvp-form textarea:focus {
+      border-color: var(--gold-light);
+    }
+
+    .rsvp-status {
+      text-align: center;
+      font-size: 19px;
+      color: var(--gold-light);
+      min-height: 26px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles"></div>
+
+  <!-- CORTINA REGALĂ DE INTRARE -->
+  <div id="intro-curtain">
+    <div class="curtain-box">
+      <div class="curtain-kicker">Cu aleasă bucurie</div>
+      <div class="royal-seal">i &amp; f</div>
+      <h1 class="curtain-title">Unirea Destinelor</h1>
+      <p class="curtain-sub">Vă invităm să fiți martorii unei seri de poveste</p>
+      <button class="btn-gold" onclick="openInvitation()">Deschide Invitația</button>
+    </div>
+  </div>
+
+  <!-- INVITAȚIA PRINCIPALĂ -->
+  <main class="wrapper">
+    <article class="card-royal">
+      <header class="header-block">
+        <div class="ornament">♛ ✦ ♛</div>
+        
+        
+
+        <h2 class="couple-names">
+          Ilinca
+          <span class="ampersand">&amp;</span>
+          Fabian
+        </h2>
+
+        <p class="invite-text">
+          Cu inimile pline de emoție și recunoștință, vă invităm să ne fiți alături la cel mai important pas din viața noastră — ziua nunții noastre.FAMILIA CRING
+        
+        </p>
+      </header>
+
+      <!-- NUMĂRĂTOARE INVERSĂ -->
+      <section class="countdown-section">
+        <div class="section-label">Până la marele eveniment</div>
+        <div class="countdown-grid" id="countdown">
+          <div class="time-box">
+            <span class="time-num" id="days">00</span>
+            <span class="time-lbl">Zile</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="hours">00</span>
+            <span class="time-lbl">Ore</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="minutes">00</span>
+            <span class="time-lbl">Minute</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="seconds">00</span>
+            <span class="time-lbl">Secunde</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOMENTELE ZILEI -->
+      <section class="events-grid">
+        <div class="event-box">
+          <h3 class="event-title">Cununia Civilă</h3>
+          <p class="event-time">6 Iulie • ORA 15:00</p>
+          <p class="event-place">Primăria / Faleza Dunării</p>
+          <p class="event-city">Orșova</p>
+          <a class="btn-outline" target="_blank" rel="noopener" href="https://maps.google.com/?q=Orsova">Vezi Harta</a>
+        </div>
+
+      
+        <div class="event-box">
+          <h3 class="event-title">Gala &amp; Petrecerea</h3>
+          <p class="event-time">6 Iulie • ORA 19:30</p>
+          <p class="event-place">POPI HOUSE</p>
+          <p class="event-city">Mehedinți</p>
+          <a class="btn-outline" target="_blank" rel="noopener" href="https://maps.google.com/?q=Drobeta-Turnu+Severin">Vezi Harta</a>
+        </div>
+      </section>
+
+      <!-- NAȘI & DRESS CODE -->
+      <section class="extra-info">
+        <p>Alături de nașii noștri spirituali: <span class="gold-accent">Larisa &amp; Robert Terescu</span></p>
+        <p><strong>Dress Code:</strong> <span class="gold-accent">Black Tie / Eleganță de Gală</span> (Negru &amp; Auriu)</p>
+      </section>
+
+      <!-- CONFIRMARE PREZENȚĂ -->
+      <section class="rsvp-section">
+        <div class="section-label" style="text-align:center;">Confirmare Prezență (RSVP)</div>
+        <form class="rsvp-form" onsubmit="handleRSVP(event)">
+          <input type="text" id="guest-name" placeholder="Numele și prenumele invitatului" required />
+          <select id="guest-status" required>
+            <option value="" disabled selected>Veți fi alături de noi?</option>
+            <option value="Confirm cu mare drag">Confirm prezența cu mare drag</option>
+            <option value="Vin singur(ă)">Vin singur(ă)</option>
+            <option value="Vin însoțit(ă)">Vin însoțit(ă)</option>
+            <option value="Din păcate nu pot ajunge">Din păcate nu pot ajunge</option>
+          </select>
+          <input type="number" id="guest-count" min="1" max="10" placeholder="Număr de persoane (ex. 2)" />
+          <textarea id="guest-msg" rows="3" placeholder="Un gând frumos sau preferințe de meniu (opțional)"></textarea>
+          <button type="submit" class="btn-gold">Trimite Confirmarea</button>
+          <div class="rsvp-status" id="rsvp-status"></div>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    // Schimbă data nunții aici (An-Lună-ZiTOră)
+    const WEDDING_DATE = new Date("2027-07-06T17:00:00").getTime();
+    // Pune numărul de WhatsApp al mirilor fără + (ex. 40722123456)
+    const WHATSAPP_NUMBER = "40743760286";
+
+    function openInvitation() {
+      document.getElementById("intro-curtain").classList.add("hidden");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = WEDDING_DATE - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function handleRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const status = document.getElementById("guest-status").value;
+      const count = document.getElementById("guest-count").value || "1";
+      const msg = document.getElementById("guest-msg").value.trim();
+
+      const text = encodeURIComponent(
+        `RSVP Nuntă ilinca & fabi:\nNume: ${name}\nRăspuns: ${status}\nPersoane: ${count}\nMesaj: ${msg || "-"}`
+      );
+
+      document.getElementById("rsvp-status").textContent =
+        "Mulțumim! Se deschide WhatsApp pentru a trimite confirmarea...";
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
